@@ -24,7 +24,10 @@ The plate above is a 1:2 dilution series on eight channels with Hamilton's publi
 - **Channel calibration dominates.** A channel that delivers 1 % too much does it at every step, so its error adds up linearly. Random scatter only grows with the square root of the number of steps.
 - **Replicates on the same channel do not help.** They share the calibration error. Spread replicates over channels.
 - **Fresh tips do not fix it.** With this protocol the IC50 has a CV of 5.4 % with or without them.
+- **Rotating the channels does.** If a different channel makes each step, the calibration errors average instead of adding up. The last well goes from 8.1 % off to 3.3 %, and the IC50 CV from 5.4 % to 2.2 %, with the same tips and the same liquid. It costs two minutes ([`examples/rotate_channels.py`](examples/rotate_channels.py)).
 - **Leaving the plate uncovered for four hours shifts the IC50 by 12 %.** Every well loses water at nearly the same rate, so the whole curve moves and still looks perfect.
+
+Rotation averages errors that differ *between* channels. It does nothing for an error they all share, such as a wrong liquid class. It also needs room behind the plate for the channels that are not in use.
 
 The assay in this example has no noise. All of the scatter comes from pipetting. Run it with `python examples/dose_response.py`.
 
@@ -89,6 +92,7 @@ The array is divided into blocks. One block has every error switched on. One has
 | Error-free block against PyLabRobot's own volume trackers, on random protocols | exact |
 | Solute conserved between wells and tips, on random protocols | 10⁻¹² |
 | Carry-over and wash dilution against hand calculation | exact |
+| Gain from rotating channels against the statistics of ten shared errors | 3 % |
 
 ## Limits
 
