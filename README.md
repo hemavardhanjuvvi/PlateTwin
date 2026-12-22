@@ -8,7 +8,7 @@
 
 **Try it live: [hemu171.github.io/Bindu](https://hemu171.github.io/Bindu/).** Pipette a plate in your browser and see how far off the answer is.
 
-Bindu (बिन्दु, *drop*) is a PyLabRobot backend. Give it to `LiquidHandler` in place of the robot and run your protocol unchanged. It pipettes thousands of slightly different plates at once and tells you, for every well:
+Bindu is a PyLabRobot backend. Give it to `LiquidHandler` in place of the robot and run your protocol unchanged. It pipettes thousands of slightly different plates at once and tells you, for every well:
 
 - the concentration you will get, with bias and CV
 - which error source is responsible: channel calibration, random scatter, tip carry-over or evaporation
