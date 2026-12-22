@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bindu: how wrong is a perfect-looking plate?</title>
+<meta name="description" content="Pipette a dilution series with a simulated robot and see how far off the answer is.">
+<style>
+  :root { --bg:#f6f5fa; --ink:#1d1a2b; --soft:#625e74; --line:#d8d5e3; --panel:#fff; --a:#5b3fa8; --bar:#b9acdf; --truth:#a8480c; --r0:#fff; --r1:#5b3fa8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14121c; --ink:#eceaf5; --soft:#a5a0b8; --line:#322e42; --panel:#1d1a28; --a:#b7a2f3; --bar:#574a85; --truth:#f0965c; --r0:#241f35; --r1:#b7a2f3; } }
+  * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif } main { max-width:1060px; margin:0 auto; padding:26px 16px 48px }
+  h1 { font-size:1.7rem; line-height:1.2; margin:0 0 6px; text-wrap:balance } h2 { font-size:1.05rem; margin:0 0 6px } p { margin:0 0 12px; max-width:70ch } .soft { color:var(--soft); font-size:.92rem }
+  .grid { display:grid; grid-template-columns:minmax(0,290px) minmax(0,1fr); gap:34px; margin-top:20px } @media (max-width:800px) { .grid { grid-template-columns:minmax(0,1fr); gap:22px } }
+  label { display:grid; grid-template-columns:1fr auto; margin-bottom:12px; font-size:.95rem } label output { color:var(--soft); font-variant-numeric:tabular-nums } input[type=range] { grid-column:1/-1; width:100%; accent-color:var(--a); margin:4px 0 0 }
+  button { font:inherit; font-size:.95rem; padding:9px 15px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); cursor:pointer } #again { background:var(--a); border-color:var(--a); color:var(--bg); font-weight:600 }
+  .two { display:flex; margin-bottom:16px } .two button { flex:1; border-radius:0 } .two button:first-child { border-radius:6px 0 0 6px } .two button:last-child { border-radius:0 6px 6px 0; border-left:0 } .two button[aria-pressed=true] { background:var(--ink); color:var(--bg); border-color:var(--ink) }
+  :focus-visible { outline:2px solid var(--a); outline-offset:2px } canvas, svg { display:block; width:100% } #plate { max-width:640px } #plate text { font-family:inherit } #answer { font-size:1.15rem; min-height:3.2em } a { color:var(--a) } .pt { margin-top:22px }
+</style>
+</head>
+<body>
+<main>
+  <h1>How wrong is a perfect-looking plate?</h1>
+  <p>To measure how strong a drug is, a robot dilutes it by half, ten times over, across a plate. Eight channels each do one row. This drug has a strength (IC50) of exactly 1 µM, and the cells here never lie. The only thing that can go wrong is the pipetting, and this robot is as good as its maker says.</p>
+  <div class="grid">
+    <div>
+      <p style="margin-bottom:6px;font-size:.95rem">Which channel fills which row?</p>
+      <div class="two" role="group" aria-label="Which channel fills which row"><button id="same" aria-pressed="true">Always the same</button><button id="rot" aria-pressed="false">Rotate each step</button></div>
+      <label>Difference between channels <output id="oT"></output><input id="T" type="range" min="0" max="5" step="0.1"></label>
+      <label>Random scatter <output id="oC"></output><input id="C" type="range" min="0" max="5" step="0.05"></label>
+      <label>Plate left uncovered <output id="oH"></output><input id="H" type="range" min="0" max="8" step="0.5" value="0"></label>
+      <p><button id="again">Pipette a new plate</button></p>
+      <p class="soft"><button id="reset" style="font-size:.88rem;padding:5px 10px">Back to the maker's figures</button></p>
+    </div>
+    <div>
+      <p id="answer" aria-live="polite"></p>
+      <h2>What 2000 robots of this kind would report</h2>
+      <canvas id="hist" role="img" aria-label="Histogram of measured drug strength, with the eight rows of your plate marked"></canvas>
+      <h2 class="pt">How far off each well usually is, in %</h2>
+      <svg id="plate" role="img" aria-label="Plate map of the typical concentration error in each well"></svg>
+    </div>
+  </div>
+  <p class="soft" style="margin-top:22px">Things to try. Set the channel difference to zero: the error almost disappears, though the random scatter is still there. Put it back and rotate the channels: same robot, same tips, less than half the error. Leave the plate uncovered: every row shifts the same way, and nothing on the plate gives it away.</p>
+  <p class="soft">Starting figures are Hamilton's published ones for a 300 µL tip, for water. The full tool runs your own PyLabRobot protocol, unchanged, and tracks tip carry-over and contamination too: <a href="https://github.com/hemu171/Bindu">github.com/hemu171/Bindu</a></p>
+</main>
+<script src="plate.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id), css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), PLATES = 2000;
+let rotate = false, seed = 7, all = [], mine = [], err = [], due = 0;
+const D = Bindu.DEFAULTS, options = () => ({ rotate, trueness: +$("T").value / 100, cv: +$("C").value / 100, hours: +$("H").value });
+function maker() { $("T").value = (100 * D.trueness).toFixed(1); $("C").value = 100 * D.cv; $("H").value = 0; }
+function run() {
+  const o = options(), conc = Bindu.pipette(PLATES, 99, o); all = Bindu.ic50(conc); err = Bindu.wellError(conc); mine = Bindu.ic50(Bindu.pipette(1, seed, o));
+  $("oT").value = `${(+$("T").value).toFixed(1)} %`; $("oC").value = `${(+$("C").value).toFixed(2)} %`; $("oH").value = +$("H").value ? `${$("H").value} h` : "never"; $("same").setAttribute("aria-pressed", !rotate); $("rot").setAttribute("aria-pressed", rotate); draw();
+}
+function draw() {
+  const lo = Math.min(...mine), hi = Math.max(...mine), mean = mine.reduce((a, b) => a + b) / 8, m = all.reduce((a, b) => a + b) / all.length, sd = Math.sqrt(all.reduce((a, b) => a + (b - m) ** 2, 0) / all.length);
+  $("answer").textContent = `On your plate the eight rows say ${lo.toFixed(2)} to ${hi.toFixed(2)} µM, ${mean.toFixed(2)} on average. The truth is 1.00. ` + `One row is typically off by ${(100 * Math.hypot(sd, m - 1)).toFixed(1)} %.`; hist(); plate();
+}
+function hist() {
+  const c = $("hist"), z = devicePixelRatio || 1, W = c.clientWidth, H = 230, L = 10, R = 10, T = 34, B = 40; c.style.height = H + "px"; c.width = W * z; c.height = H * z; const g = c.getContext("2d"); g.scale(z, z); g.font = "13px system-ui, sans-serif";
+  const lo = 0.6, hi = 1.4, n = 80, bins = new Array(n).fill(0), X = (v) => L + (W - L - R) * (v - lo) / (hi - lo); for (const v of all) { const b = Math.floor((v - lo) / (hi - lo) * n); if (b >= 0 && b < n) bins[b]++; }
+  const top = Math.max(...bins), base = H - B; g.fillStyle = css("--bar"); bins.forEach((b, i) => { const h = (base - T) * b / top, x = X(lo + i * (hi - lo) / n); g.fillRect(x + 0.5, base - h, (W - L - R) / n - 1, h); });
+  g.strokeStyle = css("--soft"); g.beginPath(); g.moveTo(L, base); g.lineTo(W - R, base); g.stroke(); g.fillStyle = css("--soft"); g.textAlign = "center"; for (let v = 0.6; v < 1.41; v += 0.1) if (W > 480 || Math.round(v * 10) % 2 === 0) g.fillText(v.toFixed(1), Math.min(W - 12, Math.max(12, X(v))), base + 17); g.fillText("measured strength, µM", W / 2, H - 5);
+  g.strokeStyle = g.fillStyle = css("--truth"); g.lineWidth = 2; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(X(1), T - 14); g.lineTo(X(1), base); g.stroke(); g.setLineDash([]); g.textAlign = "left"; g.fillText("truth", X(1) + 6, T - 8);
+  g.textAlign = "right"; g.fillStyle = css("--ink"); g.fillText("your eight rows", X(1) - 22, T - 8); g.beginPath(); g.arc(X(1) - 12, T - 12, 5, 0, 7); g.fill();
+  for (const [i, v] of [...mine].sort().entries()) { g.beginPath(); g.arc(Math.min(W - R - 6, Math.max(L + 6, X(v))), base - 9 - (i % 2) * 13, 6, 0, 7); g.fillStyle = css("--ink"); g.fill(); g.strokeStyle = css("--bg"); g.lineWidth = 2; g.stroke(); }
+}
+function plate() {
+  const S = 40, P = 26, o = [], rgb = (h) => h.length === 4 ? [1, 2, 3].map((i) => parseInt(h[i] + h[i], 16)) : [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), a = rgb(css("--r0")), b = rgb(css("--r1")), soft = css("--soft");
+  for (let k = 0; k < 11; k++) o.push(`<text x="${P + (k + .5) * S}" y="14" text-anchor="middle" font-size="12" fill="${soft}">${k + 1}</text>`);
+  for (let r = 0; r < 8; r++) { o.push(`<text x="10" y="${P + (r + .5) * S + 4}" text-anchor="middle" font-size="12" fill="${soft}">${"ABCDEFGH"[r]}</text>`);
+    for (let k = 0; k < 11; k++) { const e = 100 * err[r * 11 + k], f = Math.sqrt(Math.min(1, e / 20)), col = a.map((v, i) => Math.round(v + f * (b[i] - v))), light = 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2] > 125; o.push(`<circle cx="${P + (k + .5) * S}" cy="${P + (r + .5) * S}" r="17" fill="rgb(${col})" stroke="${css("--line")}"/><text x="${P + (k + .5) * S}" y="${P + (r + .5) * S + 4.5}" text-anchor="middle" font-size="13" fill="${light ? "#1d1a2b" : "#fff"}">${e < 9.95 ? e.toFixed(1) : e.toFixed(0)}</text>`); } }
+  $("plate").setAttribute("viewBox", `0 0 ${P + 11 * S + 2} ${P + 8 * S + 2}`); $("plate").innerHTML = o.join("");
+}
+const later = () => { if (!due) due = requestAnimationFrame(() => { due = 0; run(); }); };
+for (const id of ["T", "C", "H"]) $(id).oninput = later; $("same").onclick = () => { rotate = false; run(); }; $("rot").onclick = () => { rotate = true; run(); };
+$("again").onclick = () => { seed = Math.floor(Math.random() * 1e9); mine = Bindu.ic50(Bindu.pipette(1, seed, options())); draw(); }; $("reset").onclick = () => { maker(); run(); };
+addEventListener("resize", hist); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw); maker(); run();
+</script>
+</body>
+</html>

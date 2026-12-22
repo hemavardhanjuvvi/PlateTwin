@@ -6,6 +6,8 @@
 
 [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) drives liquid-handling robots from Python. It tracks how much liquid each well should hold, but not what is dissolved in it or how far off it is likely to be. Its volume tracker says so: "no longer tracks individual liquids".
 
+**Try it live: [hemu171.github.io/Bindu](https://hemu171.github.io/Bindu/).** Pipette a plate in your browser and see how far off the answer is.
+
 Bindu (बिन्दु, *drop*) is a PyLabRobot backend. Give it to `LiquidHandler` in place of the robot and run your protocol unchanged. It pipettes thousands of slightly different plates at once and tells you, for every well:
 
 - the concentration you will get, with bias and CV
@@ -93,6 +95,8 @@ The array is divided into blocks. One block has every error switched on. One has
 | Solute conserved between wells and tips, on random protocols | 10⁻¹² |
 | Carry-over and wash dilution against hand calculation | exact |
 | Gain from rotating channels against the statistics of ten shared errors | 3 % |
+| Tips from a refilled rack start clean | yes |
+| The browser demo against the real backend, IC50 mean and spread | 0.5 % and 4 % |
 
 ## Limits
 

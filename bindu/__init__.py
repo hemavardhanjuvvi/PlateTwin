@@ -5,5 +5,5 @@ from .backend import UncertainBackend, Warn, WellResult
 from .errors import HAMILTON, SOURCES, ErrorModel, Spec, iso_8655
 from .report import plate_svg, table
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 __all__ = ["HAMILTON", "SOURCES", "ErrorModel", "Spec", "UncertainBackend", "Warn", "WellResult", "iso_8655", "plate_svg", "table"]
