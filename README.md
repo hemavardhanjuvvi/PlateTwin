@@ -33,6 +33,41 @@ Rotation averages errors that differ *between* channels. It does nothing for an 
 
 The assay in this example has no noise. All of the scatter comes from pipetting. Run it with `python examples/dose_response.py`.
 
+## Measure your own robot
+
+A data sheet is an average of somebody else's robots. It also leaves out the error that all channels share, for instance from a liquid class that does not suit your buffer. Rotating channels cannot remove that one.
+
+One plate is enough to find it. Let every channel fill four wells at each of three volumes, weigh the plate or read a dye in it, and hand over the volumes:
+
+```python
+from platetwin import ErrorModel, UncertainBackend, measure
+
+found = measure(nominal, channel, volume, name="our robot, dye test")   # one entry per well
+print(found)
+backend = UncertainBackend(ErrorModel(specs={300: found.spec}))
+```
+
+[`examples/calibrate.py`](examples/calibrate.py) does this for a made-up robot that delivers 3 % too little at 100 µL:
+
+```
+     µL  shared by all, %           between channels, %        scatter, %
+     20   -5.82 (-7.65 to -3.99)      2.08 (1.24 to 4.40)        1.31 (1.03 to 1.83)
+    100   -3.10 (-4.28 to -1.92)      1.37 (0.86 to 2.85)        0.64 (0.50 to 0.88)
+    200   -2.47 (-3.38 to -1.55)      1.05 (0.63 to 2.20)        0.63 (0.49 to 0.88)
+```
+
+In brackets are 95 % intervals. Then it predicts the dilution series above:
+
+| Error model | IC50 found, true value 1 | CV |
+|---|---|---|
+| Hamilton's data sheet | 1.01 | 5.4 % |
+| The dye test | 1.11 | 4.6 % |
+| The robot itself | 1.11 | 5.0 % |
+
+Every curve is shifted by 11 % and looks perfect. The data sheet gives no hint of it, and one plate of dye finds it.
+
+Eight channels say little about how much channels differ, which is why that interval is wide. For a balance, `gravimetric_ul` turns milligrams of water into microlitres with the density and buoyancy corrections.
+
 ## Use it
 
 ```sh
@@ -59,7 +94,7 @@ open("plate.svg", "w").write(plate_svg(backend, plate, "drug"))
 
 `backend.samples(well, "drug")` returns the raw simulated concentrations, so you can push them through your own analysis, as the example does for an IC50 fit.
 
-Your robot is not Hamilton's test bench. Put in your own numbers:
+You can also type in figures you already have:
 
 ```python
 from platetwin import ErrorModel, Spec, iso_8655
@@ -78,7 +113,7 @@ The array is divided into blocks. One block has every error switched on. One has
 
 | Source | Model |
 |---|---|
-| Channel calibration | One normal draw per channel that lasts the whole run, scaled by the trueness at each volume (as in [Hanson & Chodera 2015](https://doi.org/10.1007/s10822-015-9888-6)) |
+| Channel calibration | One normal draw per channel that lasts the whole run, scaled by the trueness at each volume (as in [Hanson & Chodera 2015](https://doi.org/10.1007/s10822-015-9888-6)), plus the error all channels share, if you measured one |
 | Random scatter | A fresh normal draw per aspiration, scaled by the CV at that volume |
 | Carry-over | A film stays in an emptied tip and joins the next liquid it touches, even if the tip went back to the rack in between |
 | Evaporation | Diffusion of vapour through the air in the well (Stefan tube), from well geometry, temperature and humidity |
@@ -96,6 +131,8 @@ The array is divided into blocks. One block has every error switched on. One has
 | Carry-over and wash dilution against hand calculation | exact |
 | Gain from rotating channels against the statistics of ten shared errors | 3 % |
 | Tips from a refilled rack start clean | yes |
+| The 95 % intervals of `measure`, over 2000 simulated tests at three spreads | shared error and scatter 95 ± 1.5 %, spread between channels at least 94 % |
+| `gravimetric_ul` against the Z factors of ISO 8655-6 at 20 and 25 °C | 10⁻⁴ |
 | The browser demo against the real backend, IC50 mean and spread | 0.5 % and 4 % |
 
 ## Limits

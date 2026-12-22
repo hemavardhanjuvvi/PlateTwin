@@ -121,7 +121,7 @@ class UncertainBackend(LiquidHandlerBackend):
         spec = self.model.spec_for(tip.maximal_volume)
         if channel not in self._calibration:
             self._calibration[channel] = self.rng.standard_normal(self.n)
-        z = self._calibration[channel] * self._on["systematic"] * spec.bias(volume)
+        z = (self._calibration[channel] * spec.bias(volume) + spec.offset(volume)) * self._on["systematic"]
         e = self.rng.standard_normal(self.n) * self._on["random"] * spec.noise(volume)
         return np.maximum(volume * (1 + z + e), 0)
 

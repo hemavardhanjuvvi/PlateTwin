@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "platetwin-sim"
-version = "0.2.0"
+version = "0.3.0"
 description = "Uncertainty, contamination and evaporation for PyLabRobot protocols."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Hemavardhan Juvvi" }]
-dependencies = ["numpy>=1.24", "pylabrobot>=0.2.2,<0.3"]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pylabrobot>=0.2.2,<0.3"]
 
 [project.optional-dependencies]
 test = ["pytest", "ruff", "matplotlib"]

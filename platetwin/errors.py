@@ -15,12 +15,23 @@ class Spec:
     ``trueness`` and ``cv`` are fractions of the volume. Between listed volumes they are
     interpolated on log(volume); outside the list the absolute error of the nearest entry is kept,
     so relative error grows as 1/V below the smallest listed volume.
+
+    ``trueness`` is the spread of the calibration error between channels. ``shared`` is an error that every channel
+    has, with its sign, such as -0.03 for a liquid class that delivers 3 % too little. Data sheets do not give it.
     """
 
     name: str
     volumes: tuple[float, ...]
     trueness: tuple[float, ...]
     cv: tuple[float, ...]
+    shared: tuple[float, ...] = ()
+
+    def __post_init__(self):
+        n = len(self.volumes)
+        if any(len(x) != n for x in (self.trueness, self.cv)) or len(self.shared) not in (0, n):
+            raise ValueError("trueness, cv and shared need one entry per volume")
+        if min(self.volumes) <= 0 or any(a >= b for a, b in zip(self.volumes, self.volumes[1:])):
+            raise ValueError("volumes must be positive and increasing")
 
     def _at(self, table, v):
         v = np.maximum(np.asarray(v, float), 1e-9)
@@ -30,6 +41,9 @@ class Spec:
 
     def bias(self, v):
         return self._at(self.trueness, v)
+
+    def offset(self, v):
+        return self._at(self.shared, v) if self.shared else 0.0
 
     def noise(self, v):
         return self._at(self.cv, v)
@@ -96,7 +110,7 @@ class ErrorModel:
 
     def scaled(self, factor: float) -> ErrorModel:
         """The same instrument, ``factor`` times worse."""
-        s = {k: replace(v, trueness=tuple(factor * x for x in v.trueness), cv=tuple(factor * x for x in v.cv))
+        s = {k: replace(v, trueness=tuple(factor * x for x in v.trueness), cv=tuple(factor * x for x in v.cv), shared=tuple(factor * x for x in v.shared))
              for k, v in self.specs.items()}  # fmt: skip
         return replace(self, specs=s)
 
