@@ -215,7 +215,7 @@ def test_ideal_block_agrees_with_pylabrobot_and_mass_is_conserved():
         for w in wells:
             assert be.samples(w, block="ideal") == pytest.approx(w.tracker.get_used_volume())
         held = sum(w.amount["dye"] for w in be.wells.values())
-        films = sum(t.liquid.amount.get("dye", 0) for t in be._by_tip.values())
+        films = sum(t.liquid.amount.get("dye", 0) for _, t in be._by_tip.values())
         assert held + films == pytest.approx(total, rel=1e-12)
         assert (np.concatenate([w.volume for w in be.wells.values()]) >= 0).all()
 
