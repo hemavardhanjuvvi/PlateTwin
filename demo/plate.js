@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// The dilution series of examples/, with the error model of bindu/errors.py and backend.py.
+// The dilution series of examples/, with the error model of platetwin/errors.py and backend.py.
 // tests/test_demo.py checks it against the real backend driven by PyLabRobot.
 (function (root) {
   "use strict";
@@ -45,6 +45,6 @@
     const e = new Float64Array(ROWS * STEPS); for (let i = 0; i < conc.length; i++) e[i % e.length] += (conc[i] / nominal[i % STEPS] - 1) ** 2;
     return e.map((x) => Math.sqrt(x / (conc.length / e.length)));
   }
-  root.Bindu = { pipette, ic50, wellError, nominal, DEFAULTS, STEPS, ROWS };
-  if (typeof module !== "undefined") module.exports = root.Bindu;
+  root.PlateTwin = { pipette, ic50, wellError, nominal, DEFAULTS, STEPS, ROWS };
+  if (typeof module !== "undefined") module.exports = root.PlateTwin;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -12,7 +12,7 @@ from pylabrobot.liquid_handling.standard import Mix
 from pylabrobot.resources import cor_96_wellplate_360uL_Fb, set_tip_tracking, set_volume_tracking
 from pylabrobot.resources.hamilton import STARLetDeck, hamilton_96_tiprack_300uL
 
-from bindu import HAMILTON, ErrorModel, Spec, UncertainBackend, iso_8655, plate_svg, table
+from platetwin import HAMILTON, ErrorModel, Spec, UncertainBackend, iso_8655, plate_svg, table
 
 DRY = ErrorModel(film_ul=0, humidity=1.0)  # no carryover, no evaporation
 

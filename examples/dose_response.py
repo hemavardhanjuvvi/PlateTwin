@@ -17,13 +17,13 @@ from pylabrobot.liquid_handling.standard import Mix
 from pylabrobot.resources import cor_96_wellplate_360uL_Fb, set_volume_tracking
 from pylabrobot.resources.hamilton import STARLetDeck, hamilton_96_tiprack_300uL
 
-from bindu import SOURCES, UncertainBackend, plate_svg, table
+from platetwin import SOURCES, UncertainBackend, plate_svg, table
 
 TOP_UM, IC50_UM, STEPS = 100.0, 1.0, 11
 
 
 async def dilute(lh, tips, plate, fresh_tips: bool):
-    """The protocol itself: plain PyLabRobot, nothing in it knows about Bindu."""
+    """The protocol itself: plain PyLabRobot, nothing in it knows about PlateTwin."""
     channels, mix = list(range(8)), [Mix(volume=80, repetitions=4, flow_rate=150)] * 8
     if not fresh_tips:
         await lh.pick_up_tips(tips["A1:H1"])

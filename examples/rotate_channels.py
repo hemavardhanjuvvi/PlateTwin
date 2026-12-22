@@ -18,7 +18,7 @@ from pylabrobot.liquid_handling.standard import Mix
 from pylabrobot.resources import cor_96_wellplate_360uL_Fb, set_volume_tracking
 from pylabrobot.resources.hamilton import STARLetDeck, hamilton_96_tiprack_300uL
 
-from bindu import UncertainBackend
+from platetwin import UncertainBackend
 
 ROWS = "ABCDEFGH"
 

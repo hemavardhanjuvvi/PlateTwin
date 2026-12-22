@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bindu: how wrong is a perfect-looking plate?</title>
+<title>PlateTwin: how wrong is a perfect-looking plate?</title>
 <meta name="description" content="Pipette a dilution series with a simulated robot and see how far off the answer is.">
 <style>
   :root { --bg:#f6f5fa; --ink:#1d1a2b; --soft:#625e74; --line:#d8d5e3; --panel:#fff; --a:#5b3fa8; --bar:#b9acdf; --truth:#a8480c; --r0:#fff; --r1:#5b3fa8; }
@@ -41,17 +41,17 @@
     </div>
   </div>
   <p class="soft" style="margin-top:22px">Things to try. Set the channel difference to zero: the error almost disappears, though the random scatter is still there. Put it back and rotate the channels: same robot, same tips, less than half the error. Leave the plate uncovered: every row shifts the same way, and nothing on the plate gives it away.</p>
-  <p class="soft">Starting figures are Hamilton's published ones for a 300 µL tip, for water. The full tool runs your own PyLabRobot protocol, unchanged, and tracks tip carry-over and contamination too: <a href="https://github.com/hemu171/Bindu">github.com/hemu171/Bindu</a></p>
+  <p class="soft">Starting figures are Hamilton's published ones for a 300 µL tip, for water. The full tool runs your own PyLabRobot protocol, unchanged, and tracks tip carry-over and contamination too: <a href="https://github.com/hemu171/PlateTwin">github.com/hemu171/PlateTwin</a></p>
 </main>
 <script src="plate.js"></script>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id), css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), PLATES = 2000;
 let rotate = false, seed = 7, all = [], mine = [], err = [], due = 0;
-const D = Bindu.DEFAULTS, options = () => ({ rotate, trueness: +$("T").value / 100, cv: +$("C").value / 100, hours: +$("H").value });
+const D = PlateTwin.DEFAULTS, options = () => ({ rotate, trueness: +$("T").value / 100, cv: +$("C").value / 100, hours: +$("H").value });
 function maker() { $("T").value = (100 * D.trueness).toFixed(1); $("C").value = 100 * D.cv; $("H").value = 0; }
 function run() {
-  const o = options(), conc = Bindu.pipette(PLATES, 99, o); all = Bindu.ic50(conc); err = Bindu.wellError(conc); mine = Bindu.ic50(Bindu.pipette(1, seed, o));
+  const o = options(), conc = PlateTwin.pipette(PLATES, 99, o); all = PlateTwin.ic50(conc); err = PlateTwin.wellError(conc); mine = PlateTwin.ic50(PlateTwin.pipette(1, seed, o));
   $("oT").value = `${(+$("T").value).toFixed(1)} %`; $("oC").value = `${(+$("C").value).toFixed(2)} %`; $("oH").value = +$("H").value ? `${$("H").value} h` : "never"; $("same").setAttribute("aria-pressed", !rotate); $("rot").setAttribute("aria-pressed", rotate); draw();
 }
 function draw() {
@@ -76,7 +76,7 @@ function plate() {
 }
 const later = () => { if (!due) due = requestAnimationFrame(() => { due = 0; run(); }); };
 for (const id of ["T", "C", "H"]) $(id).oninput = later; $("same").onclick = () => { rotate = false; run(); }; $("rot").onclick = () => { rotate = true; run(); };
-$("again").onclick = () => { seed = Math.floor(Math.random() * 1e9); mine = Bindu.ic50(Bindu.pipette(1, seed, options())); draw(); }; $("reset").onclick = () => { maker(); run(); };
+$("again").onclick = () => { seed = Math.floor(Math.random() * 1e9); mine = PlateTwin.ic50(PlateTwin.pipette(1, seed, options())); draw(); }; $("reset").onclick = () => { maker(); run(); };
 addEventListener("resize", hist); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw); maker(); run();
 </script>
 </body>

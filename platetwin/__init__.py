@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-"""Bindu: what a pipetting protocol really puts in the wells."""
+"""PlateTwin: what a pipetting protocol really puts in the wells."""
 
 from .backend import UncertainBackend, Warn, WellResult
 from .errors import HAMILTON, SOURCES, ErrorModel, Spec, iso_8655

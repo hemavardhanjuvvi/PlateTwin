@@ -1,14 +1,14 @@
-# Bindu
+# PlateTwin
 
-[![Tests](https://github.com/hemu171/Bindu/actions/workflows/test.yml/badge.svg)](https://github.com/hemu171/Bindu/actions/workflows/test.yml) ![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-blue)
+[![Tests](https://github.com/hemu171/PlateTwin/actions/workflows/test.yml/badge.svg)](https://github.com/hemu171/PlateTwin/actions/workflows/test.yml) ![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-blue)
 
 **Find out what a pipetting protocol really puts in the wells, before you run it.**
 
 [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) drives liquid-handling robots from Python. It tracks how much liquid each well should hold, but not what is dissolved in it or how far off it is likely to be. Its volume tracker says so: "no longer tracks individual liquids".
 
-**Try it live: [hemu171.github.io/Bindu](https://hemu171.github.io/Bindu/).** Pipette a plate in your browser and see how far off the answer is.
+**Try it live: [hemu171.github.io/PlateTwin](https://hemu171.github.io/PlateTwin/).** Pipette a plate in your browser and see how far off the answer is.
 
-Bindu is a PyLabRobot backend. Give it to `LiquidHandler` in place of the robot and run your protocol unchanged. It pipettes thousands of slightly different plates at once and tells you, for every well:
+PlateTwin is a PyLabRobot backend. Give it to `LiquidHandler` in place of the robot and run your protocol unchanged. It pipettes thousands of slightly different plates at once and tells you, for every well:
 
 - the concentration you will get, with bias and CV
 - which error source is responsible: channel calibration, random scatter, tip carry-over or evaporation
@@ -36,12 +36,12 @@ The assay in this example has no noise. All of the scatter comes from pipetting.
 ## Use it
 
 ```sh
-pip install git+https://github.com/hemu171/Bindu
+pip install git+https://github.com/hemu171/PlateTwin
 ```
 
 ```python
 from pylabrobot.liquid_handling import LiquidHandler
-from bindu import UncertainBackend, table, plate_svg
+from platetwin import UncertainBackend, table, plate_svg
 
 backend = UncertainBackend(replicates=2000)
 lh = LiquidHandler(backend=backend, deck=deck)        # was: backend=STARBackend()
@@ -62,7 +62,7 @@ open("plate.svg", "w").write(plate_svg(backend, plate, "drug"))
 Your robot is not Hamilton's test bench. Put in your own numbers:
 
 ```python
-from bindu import ErrorModel, Spec, iso_8655
+from platetwin import ErrorModel, Spec, iso_8655
 
 mine = Spec("our P300 head, dye test, June", volumes=(10, 50, 300), trueness=(0.06, 0.03, 0.01), cv=(0.03, 0.012, 0.008))
 backend = UncertainBackend(ErrorModel(specs={300: mine}, film_ul=0.4, temperature_c=24, humidity=0.35))
@@ -103,7 +103,7 @@ The array is divided into blocks. One block has every error switched on. One has
 - **The 0.2 µL tip film is a placeholder.** It depends on the liquid and the tip, and I have no measurement behind it. Set `film_ul` from a dye test before you trust contamination numbers. Which wells are contaminated does not depend on it.
 - Published specifications are for water. Viscous, volatile or foaming liquids are worse.
 - Trueness is read as one standard deviation of the calibration error between channels, following Hanson & Chodera. If you read it as a hard limit, systematic errors are smaller by up to √3.
-- Wells are treated as mixed. Bindu warns when a protocol draws from a well before mixing it but does not model the gradient.
+- Wells are treated as mixed. PlateTwin warns when a protocol draws from a well before mixing it but does not model the gradient.
 - Evaporation assumes still room air. A fan or a laminar-flow hood is much faster.
 
 ## Licence
