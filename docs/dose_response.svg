@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 398" font-family="system-ui,sans-serif">
+<rect width="448" height="398" fill="#ffffff"/>
+<text x="30" y="24" font-size="15" font-weight="600" fill="#191919">1:2 dilution series, fresh tips</text>
+<text x="30" y="43" font-size="11.5" fill="#666666">RMS error of drug relative to the intended value</text>
+<text x="47.0" y="68" font-size="10" text-anchor="middle" fill="#666666">1</text>
+<text x="81.0" y="68" font-size="10" text-anchor="middle" fill="#666666">2</text>
+<text x="115.0" y="68" font-size="10" text-anchor="middle" fill="#666666">3</text>
+<text x="149.0" y="68" font-size="10" text-anchor="middle" fill="#666666">4</text>
+<text x="183.0" y="68" font-size="10" text-anchor="middle" fill="#666666">5</text>
+<text x="217.0" y="68" font-size="10" text-anchor="middle" fill="#666666">6</text>
+<text x="251.0" y="68" font-size="10" text-anchor="middle" fill="#666666">7</text>
+<text x="285.0" y="68" font-size="10" text-anchor="middle" fill="#666666">8</text>
+<text x="319.0" y="68" font-size="10" text-anchor="middle" fill="#666666">9</text>
+<text x="353.0" y="68" font-size="10" text-anchor="middle" fill="#666666">10</text>
+<text x="387.0" y="68" font-size="10" text-anchor="middle" fill="#666666">11</text>
+<text x="421.0" y="68" font-size="10" text-anchor="middle" fill="#666666">12</text>
+<text x="22" y="95.08" font-size="10" text-anchor="end" fill="#666666">A</text>
+<text x="22" y="129.08" font-size="10" text-anchor="end" fill="#666666">B</text>
+<text x="22" y="163.07999999999998" font-size="10" text-anchor="end" fill="#666666">C</text>
+<text x="22" y="197.07999999999998" font-size="10" text-anchor="end" fill="#666666">D</text>
+<text x="22" y="231.08" font-size="10" text-anchor="end" fill="#666666">E</text>
+<text x="22" y="265.08000000000004" font-size="10" text-anchor="end" fill="#666666">F</text>
+<text x="22" y="299.08000000000004" font-size="10" text-anchor="end" fill="#666666">G</text>
+<text x="22" y="333.08" font-size="10" text-anchor="end" fill="#666666">H</text>
+<circle cx="47.0" cy="91.0" r="14" fill="#cce3fd"><title>plate_well_A1: intended 100, mean 100.1, CV 0.0 %, mostly evaporation</title></circle>
+<text x="47.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.1</text>
+<circle cx="47.0" cy="125.0" r="14" fill="#cce3fd"><title>plate_well_B1: intended 100, mean 100.1, CV 0.0 %, mostly evaporation</title></circle>
+<text x="47.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.1</text>
+<circle cx="47.0" cy="159.0" r="14" fill="#cce3fd"><title>plate_well_C1: intended 100, mean 100.1, CV 0.0 %, mostly evaporation</title></circle>
+<text x="47.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.1</text>
+<circle cx="47.0" cy="193.0" r="14" fill="#cce3fd"><title>plate_well_D1: intended 100, mean 100.1, CV 0.0 %, mostly evaporation</title></circle>
+<text x="47.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.1</text>
+<circle cx="47.0" cy="227.0" r="14" fill="#cce3fd"><title>plate_well_E1: intended 100, mean 100.1, CV 0.0 %, mostly evaporation</title></circle>
+<text x="47.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.1</text>
+<circle cx="47.0" cy="261.0" r="14" fill="#cce3fd"><title>plate_well_F1: intended 100, mean 100.1, CV 0.0 %, mostly evaporation</title></circle>
+<text x="47.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.1</text>
+<circle cx="47.0" cy="295.0" r="14" fill="#cce3fd"><title>plate_well_G1: intended 100, mean 100.1, CV 0.0 %, mostly evaporation</title></circle>
+<text x="47.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.1</text>
+<circle cx="47.0" cy="329.0" r="14" fill="#cce3fd"><title>plate_well_H1: intended 100, mean 100.1, CV 0.0 %, mostly evaporation</title></circle>
+<text x="47.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.1</text>
+<circle cx="81.0" cy="91.0" r="14" fill="#cce3fd"><title>plate_well_A2: intended 50, mean 50.01, CV 0.9 %, mostly systematic</title></circle>
+<text x="81.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.9</text>
+<circle cx="81.0" cy="125.0" r="14" fill="#cce3fd"><title>plate_well_B2: intended 50, mean 50.01, CV 0.9 %, mostly systematic</title></circle>
+<text x="81.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.9</text>
+<circle cx="81.0" cy="159.0" r="14" fill="#cce3fd"><title>plate_well_C2: intended 50, mean 50.01, CV 0.9 %, mostly systematic</title></circle>
+<text x="81.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.9</text>
+<circle cx="81.0" cy="193.0" r="14" fill="#cce3fd"><title>plate_well_D2: intended 50, mean 50.01, CV 0.9 %, mostly systematic</title></circle>
+<text x="81.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.9</text>
+<circle cx="81.0" cy="227.0" r="14" fill="#cce3fd"><title>plate_well_E2: intended 50, mean 50, CV 0.9 %, mostly systematic</title></circle>
+<text x="81.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.9</text>
+<circle cx="81.0" cy="261.0" r="14" fill="#cce3fd"><title>plate_well_F2: intended 50, mean 50.02, CV 0.9 %, mostly systematic</title></circle>
+<text x="81.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.9</text>
+<circle cx="81.0" cy="295.0" r="14" fill="#cce3fd"><title>plate_well_G2: intended 50, mean 50.01, CV 0.9 %, mostly systematic</title></circle>
+<text x="81.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.9</text>
+<circle cx="81.0" cy="329.0" r="14" fill="#cce3fd"><title>plate_well_H2: intended 50, mean 50.02, CV 0.9 %, mostly systematic</title></circle>
+<text x="81.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">0.9</text>
+<circle cx="115.0" cy="91.0" r="14" fill="#cce3fd"><title>plate_well_A3: intended 25, mean 24.98, CV 1.7 %, mostly systematic</title></circle>
+<text x="115.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">1.7</text>
+<circle cx="115.0" cy="125.0" r="14" fill="#cce3fd"><title>plate_well_B3: intended 25, mean 24.97, CV 1.7 %, mostly systematic</title></circle>
+<text x="115.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">1.7</text>
+<circle cx="115.0" cy="159.0" r="14" fill="#cce3fd"><title>plate_well_C3: intended 25, mean 24.97, CV 1.7 %, mostly systematic</title></circle>
+<text x="115.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">1.7</text>
+<circle cx="115.0" cy="193.0" r="14" fill="#cce3fd"><title>plate_well_D3: intended 25, mean 24.98, CV 1.7 %, mostly systematic</title></circle>
+<text x="115.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">1.7</text>
+<circle cx="115.0" cy="227.0" r="14" fill="#cce3fd"><title>plate_well_E3: intended 25, mean 24.97, CV 1.7 %, mostly systematic</title></circle>
+<text x="115.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">1.7</text>
+<circle cx="115.0" cy="261.0" r="14" fill="#cce3fd"><title>plate_well_F3: intended 25, mean 24.99, CV 1.7 %, mostly systematic</title></circle>
+<text x="115.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">1.7</text>
+<circle cx="115.0" cy="295.0" r="14" fill="#cce3fd"><title>plate_well_G3: intended 25, mean 24.98, CV 1.7 %, mostly systematic</title></circle>
+<text x="115.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">1.7</text>
+<circle cx="115.0" cy="329.0" r="14" fill="#cce3fd"><title>plate_well_H3: intended 25, mean 24.98, CV 1.7 %, mostly systematic</title></circle>
+<text x="115.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">1.7</text>
+<circle cx="149.0" cy="91.0" r="14" fill="#9dc8f7"><title>plate_well_A4: intended 12.5, mean 12.48, CV 2.5 %, mostly systematic</title></circle>
+<text x="149.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">2.5</text>
+<circle cx="149.0" cy="125.0" r="14" fill="#9dc8f7"><title>plate_well_B4: intended 12.5, mean 12.47, CV 2.5 %, mostly systematic</title></circle>
+<text x="149.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">2.5</text>
+<circle cx="149.0" cy="159.0" r="14" fill="#9dc8f7"><title>plate_well_C4: intended 12.5, mean 12.48, CV 2.5 %, mostly systematic</title></circle>
+<text x="149.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">2.5</text>
+<circle cx="149.0" cy="193.0" r="14" fill="#9dc8f7"><title>plate_well_D4: intended 12.5, mean 12.48, CV 2.5 %, mostly systematic</title></circle>
+<text x="149.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">2.5</text>
+<circle cx="149.0" cy="227.0" r="14" fill="#9dc8f7"><title>plate_well_E4: intended 12.5, mean 12.47, CV 2.5 %, mostly systematic</title></circle>
+<text x="149.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">2.5</text>
+<circle cx="149.0" cy="261.0" r="14" fill="#9dc8f7"><title>plate_well_F4: intended 12.5, mean 12.49, CV 2.5 %, mostly systematic</title></circle>
+<text x="149.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">2.5</text>
+<circle cx="149.0" cy="295.0" r="14" fill="#9dc8f7"><title>plate_well_G4: intended 12.5, mean 12.48, CV 2.5 %, mostly systematic</title></circle>
+<text x="149.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">2.5</text>
+<circle cx="149.0" cy="329.0" r="14" fill="#9dc8f7"><title>plate_well_H4: intended 12.5, mean 12.48, CV 2.5 %, mostly systematic</title></circle>
+<text x="149.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">2.5</text>
+<circle cx="183.0" cy="91.0" r="14" fill="#9dc8f7"><title>plate_well_A5: intended 6.25, mean 6.234, CV 3.4 %, mostly systematic</title></circle>
+<text x="183.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">3.4</text>
+<circle cx="183.0" cy="125.0" r="14" fill="#9dc8f7"><title>plate_well_B5: intended 6.25, mean 6.232, CV 3.3 %, mostly systematic</title></circle>
+<text x="183.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">3.3</text>
+<circle cx="183.0" cy="159.0" r="14" fill="#9dc8f7"><title>plate_well_C5: intended 6.25, mean 6.233, CV 3.3 %, mostly systematic</title></circle>
+<text x="183.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">3.3</text>
+<circle cx="183.0" cy="193.0" r="14" fill="#9dc8f7"><title>plate_well_D5: intended 6.25, mean 6.233, CV 3.3 %, mostly systematic</title></circle>
+<text x="183.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">3.3</text>
+<circle cx="183.0" cy="227.0" r="14" fill="#9dc8f7"><title>plate_well_E5: intended 6.25, mean 6.227, CV 3.3 %, mostly systematic</title></circle>
+<text x="183.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">3.3</text>
+<circle cx="183.0" cy="261.0" r="14" fill="#9dc8f7"><title>plate_well_F5: intended 6.25, mean 6.24, CV 3.3 %, mostly systematic</title></circle>
+<text x="183.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">3.3</text>
+<circle cx="183.0" cy="295.0" r="14" fill="#9dc8f7"><title>plate_well_G5: intended 6.25, mean 6.235, CV 3.3 %, mostly systematic</title></circle>
+<text x="183.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">3.3</text>
+<circle cx="183.0" cy="329.0" r="14" fill="#9dc8f7"><title>plate_well_H5: intended 6.25, mean 6.236, CV 3.3 %, mostly systematic</title></circle>
+<text x="183.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">3.3</text>
+<circle cx="217.0" cy="91.0" r="14" fill="#6aabf1"><title>plate_well_A6: intended 3.125, mean 3.115, CV 4.2 %, mostly systematic</title></circle>
+<text x="217.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.2</text>
+<circle cx="217.0" cy="125.0" r="14" fill="#6aabf1"><title>plate_well_B6: intended 3.125, mean 3.113, CV 4.1 %, mostly systematic</title></circle>
+<text x="217.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.1</text>
+<circle cx="217.0" cy="159.0" r="14" fill="#6aabf1"><title>plate_well_C6: intended 3.125, mean 3.114, CV 4.1 %, mostly systematic</title></circle>
+<text x="217.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.1</text>
+<circle cx="217.0" cy="193.0" r="14" fill="#6aabf1"><title>plate_well_D6: intended 3.125, mean 3.115, CV 4.1 %, mostly systematic</title></circle>
+<text x="217.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.1</text>
+<circle cx="217.0" cy="227.0" r="14" fill="#6aabf1"><title>plate_well_E6: intended 3.125, mean 3.11, CV 4.1 %, mostly systematic</title></circle>
+<text x="217.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.1</text>
+<circle cx="217.0" cy="261.0" r="14" fill="#6aabf1"><title>plate_well_F6: intended 3.125, mean 3.119, CV 4.1 %, mostly systematic</title></circle>
+<text x="217.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.1</text>
+<circle cx="217.0" cy="295.0" r="14" fill="#6aabf1"><title>plate_well_G6: intended 3.125, mean 3.116, CV 4.1 %, mostly systematic</title></circle>
+<text x="217.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.1</text>
+<circle cx="217.0" cy="329.0" r="14" fill="#6aabf1"><title>plate_well_H6: intended 3.125, mean 3.116, CV 4.1 %, mostly systematic</title></circle>
+<text x="217.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.1</text>
+<circle cx="251.0" cy="91.0" r="14" fill="#6aabf1"><title>plate_well_A7: intended 1.562, mean 1.556, CV 5.0 %, mostly systematic</title></circle>
+<text x="251.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.0</text>
+<circle cx="251.0" cy="125.0" r="14" fill="#6aabf1"><title>plate_well_B7: intended 1.562, mean 1.556, CV 4.9 %, mostly systematic</title></circle>
+<text x="251.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.9</text>
+<circle cx="251.0" cy="159.0" r="14" fill="#6aabf1"><title>plate_well_C7: intended 1.562, mean 1.556, CV 4.9 %, mostly systematic</title></circle>
+<text x="251.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.9</text>
+<circle cx="251.0" cy="193.0" r="14" fill="#6aabf1"><title>plate_well_D7: intended 1.562, mean 1.556, CV 4.9 %, mostly systematic</title></circle>
+<text x="251.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.9</text>
+<circle cx="251.0" cy="227.0" r="14" fill="#6aabf1"><title>plate_well_E7: intended 1.562, mean 1.554, CV 4.9 %, mostly systematic</title></circle>
+<text x="251.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.9</text>
+<circle cx="251.0" cy="261.0" r="14" fill="#6aabf1"><title>plate_well_F7: intended 1.562, mean 1.559, CV 4.9 %, mostly systematic</title></circle>
+<text x="251.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.9</text>
+<circle cx="251.0" cy="295.0" r="14" fill="#6aabf1"><title>plate_well_G7: intended 1.562, mean 1.557, CV 4.9 %, mostly systematic</title></circle>
+<text x="251.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.9</text>
+<circle cx="251.0" cy="329.0" r="14" fill="#6aabf1"><title>plate_well_H7: intended 1.562, mean 1.557, CV 4.9 %, mostly systematic</title></circle>
+<text x="251.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">4.9</text>
+<circle cx="285.0" cy="91.0" r="14" fill="#6aabf1"><title>plate_well_A8: intended 0.7812, mean 0.7779, CV 5.8 %, mostly systematic</title></circle>
+<text x="285.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.8</text>
+<circle cx="285.0" cy="125.0" r="14" fill="#6aabf1"><title>plate_well_B8: intended 0.7812, mean 0.7776, CV 5.8 %, mostly systematic</title></circle>
+<text x="285.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.7</text>
+<circle cx="285.0" cy="159.0" r="14" fill="#6aabf1"><title>plate_well_C8: intended 0.7812, mean 0.7777, CV 5.7 %, mostly systematic</title></circle>
+<text x="285.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.7</text>
+<circle cx="285.0" cy="193.0" r="14" fill="#6aabf1"><title>plate_well_D8: intended 0.7812, mean 0.7779, CV 5.7 %, mostly systematic</title></circle>
+<text x="285.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.7</text>
+<circle cx="285.0" cy="227.0" r="14" fill="#6aabf1"><title>plate_well_E8: intended 0.7812, mean 0.7764, CV 5.7 %, mostly systematic</title></circle>
+<text x="285.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.7</text>
+<circle cx="285.0" cy="261.0" r="14" fill="#6aabf1"><title>plate_well_F8: intended 0.7812, mean 0.7795, CV 5.7 %, mostly systematic</title></circle>
+<text x="285.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.7</text>
+<circle cx="285.0" cy="295.0" r="14" fill="#6aabf1"><title>plate_well_G8: intended 0.7812, mean 0.7783, CV 5.7 %, mostly systematic</title></circle>
+<text x="285.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.7</text>
+<circle cx="285.0" cy="329.0" r="14" fill="#6aabf1"><title>plate_well_H8: intended 0.7812, mean 0.7784, CV 5.7 %, mostly systematic</title></circle>
+<text x="285.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#191919">5.7</text>
+<circle cx="319.0" cy="91.0" r="14" fill="#338ced"><title>plate_well_A9: intended 0.3906, mean 0.3889, CV 6.6 %, mostly systematic</title></circle>
+<text x="319.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">6.6</text>
+<circle cx="319.0" cy="125.0" r="14" fill="#338ced"><title>plate_well_B9: intended 0.3906, mean 0.3887, CV 6.6 %, mostly systematic</title></circle>
+<text x="319.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">6.5</text>
+<circle cx="319.0" cy="159.0" r="14" fill="#338ced"><title>plate_well_C9: intended 0.3906, mean 0.3888, CV 6.5 %, mostly systematic</title></circle>
+<text x="319.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">6.5</text>
+<circle cx="319.0" cy="193.0" r="14" fill="#338ced"><title>plate_well_D9: intended 0.3906, mean 0.3889, CV 6.5 %, mostly systematic</title></circle>
+<text x="319.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">6.5</text>
+<circle cx="319.0" cy="227.0" r="14" fill="#338ced"><title>plate_well_E9: intended 0.3906, mean 0.388, CV 6.5 %, mostly systematic</title></circle>
+<text x="319.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">6.5</text>
+<circle cx="319.0" cy="261.0" r="14" fill="#338ced"><title>plate_well_F9: intended 0.3906, mean 0.3897, CV 6.5 %, mostly systematic</title></circle>
+<text x="319.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">6.5</text>
+<circle cx="319.0" cy="295.0" r="14" fill="#338ced"><title>plate_well_G9: intended 0.3906, mean 0.3891, CV 6.5 %, mostly systematic</title></circle>
+<text x="319.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">6.5</text>
+<circle cx="319.0" cy="329.0" r="14" fill="#338ced"><title>plate_well_H9: intended 0.3906, mean 0.3892, CV 6.5 %, mostly systematic</title></circle>
+<text x="319.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">6.5</text>
+<circle cx="353.0" cy="91.0" r="14" fill="#338ced"><title>plate_well_A10: intended 0.1953, mean 0.1944, CV 7.4 %, mostly systematic</title></circle>
+<text x="353.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">7.4</text>
+<circle cx="353.0" cy="125.0" r="14" fill="#338ced"><title>plate_well_B10: intended 0.1953, mean 0.1943, CV 7.4 %, mostly systematic</title></circle>
+<text x="353.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">7.3</text>
+<circle cx="353.0" cy="159.0" r="14" fill="#338ced"><title>plate_well_C10: intended 0.1953, mean 0.1943, CV 7.3 %, mostly systematic</title></circle>
+<text x="353.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">7.3</text>
+<circle cx="353.0" cy="193.0" r="14" fill="#338ced"><title>plate_well_D10: intended 0.1953, mean 0.1944, CV 7.3 %, mostly systematic</title></circle>
+<text x="353.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">7.3</text>
+<circle cx="353.0" cy="227.0" r="14" fill="#338ced"><title>plate_well_E10: intended 0.1953, mean 0.1939, CV 7.4 %, mostly systematic</title></circle>
+<text x="353.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">7.3</text>
+<circle cx="353.0" cy="261.0" r="14" fill="#338ced"><title>plate_well_F10: intended 0.1953, mean 0.1949, CV 7.3 %, mostly systematic</title></circle>
+<text x="353.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">7.3</text>
+<circle cx="353.0" cy="295.0" r="14" fill="#338ced"><title>plate_well_G10: intended 0.1953, mean 0.1945, CV 7.3 %, mostly systematic</title></circle>
+<text x="353.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">7.3</text>
+<circle cx="353.0" cy="329.0" r="14" fill="#338ced"><title>plate_well_H10: intended 0.1953, mean 0.1946, CV 7.3 %, mostly systematic</title></circle>
+<text x="353.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">7.3</text>
+<circle cx="387.0" cy="91.0" r="14" fill="#2370cd"><title>plate_well_A11: intended 0.09766, mean 0.0972, CV 8.2 %, mostly systematic</title></circle>
+<text x="387.0" y="94.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">8.2</text>
+<circle cx="387.0" cy="125.0" r="14" fill="#2370cd"><title>plate_well_B11: intended 0.09766, mean 0.09715, CV 8.2 %, mostly systematic</title></circle>
+<text x="387.0" y="128.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">8.1</text>
+<circle cx="387.0" cy="159.0" r="14" fill="#2370cd"><title>plate_well_C11: intended 0.09766, mean 0.09717, CV 8.1 %, mostly systematic</title></circle>
+<text x="387.0" y="162.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">8.1</text>
+<circle cx="387.0" cy="193.0" r="14" fill="#2370cd"><title>plate_well_D11: intended 0.09766, mean 0.0972, CV 8.1 %, mostly systematic</title></circle>
+<text x="387.0" y="196.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">8.1</text>
+<circle cx="387.0" cy="227.0" r="14" fill="#2370cd"><title>plate_well_E11: intended 0.09766, mean 0.09695, CV 8.2 %, mostly systematic</title></circle>
+<text x="387.0" y="230.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">8.1</text>
+<circle cx="387.0" cy="261.0" r="14" fill="#2370cd"><title>plate_well_F11: intended 0.09766, mean 0.09746, CV 8.1 %, mostly systematic</title></circle>
+<text x="387.0" y="264.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">8.1</text>
+<circle cx="387.0" cy="295.0" r="14" fill="#2370cd"><title>plate_well_G11: intended 0.09766, mean 0.09728, CV 8.1 %, mostly systematic</title></circle>
+<text x="387.0" y="298.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">8.1</text>
+<circle cx="387.0" cy="329.0" r="14" fill="#2370cd"><title>plate_well_H11: intended 0.09766, mean 0.09731, CV 8.1 %, mostly systematic</title></circle>
+<text x="387.0" y="332.5" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#ffffff">8.1</text>
+<circle cx="421.0" cy="91.0" r="14" fill="none" stroke="#dddddd"/>
+<circle cx="421.0" cy="125.0" r="14" fill="none" stroke="#dddddd"/>
+<circle cx="421.0" cy="159.0" r="14" fill="none" stroke="#dddddd"/>
+<circle cx="421.0" cy="193.0" r="14" fill="none" stroke="#dddddd"/>
+<circle cx="421.0" cy="227.0" r="14" fill="none" stroke="#dddddd"/>
+<circle cx="421.0" cy="261.0" r="14" fill="none" stroke="#dddddd"/>
+<circle cx="421.0" cy="295.0" r="14" fill="none" stroke="#dddddd"/>
+<circle cx="421.0" cy="329.0" r="14" fill="none" stroke="#dddddd"/>
+<rect x="30" y="364" width="34" height="9" rx="2" fill="#cce3fd"/>
+<text x="30" y="386" font-size="9.5" fill="#666666">0</text>
+<rect x="66" y="364" width="34" height="9" rx="2" fill="#9dc8f7"/>
+<text x="66" y="386" font-size="9.5" fill="#666666">2</text>
+<rect x="102" y="364" width="34" height="9" rx="2" fill="#6aabf1"/>
+<text x="102" y="386" font-size="9.5" fill="#666666">4</text>
+<rect x="138" y="364" width="34" height="9" rx="2" fill="#338ced"/>
+<text x="138" y="386" font-size="9.5" fill="#666666">6</text>
+<rect x="174" y="364" width="34" height="9" rx="2" fill="#2370cd"/>
+<text x="174" y="386" font-size="9.5" fill="#666666">8</text>
+<rect x="210" y="364" width="34" height="9" rx="2" fill="#1757ac"/>
+<text x="210" y="386" font-size="9.5" fill="#666666">10</text>
+<rect x="246" y="364" width="34" height="9" rx="2" fill="#0e3d7e"/>
+<text x="246" y="386" font-size="9.5" fill="#666666">12</text>
+<text x="282" y="386" font-size="9.5" fill="#666666">14 %</text>
+</svg>

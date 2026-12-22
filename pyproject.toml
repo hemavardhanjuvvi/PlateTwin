@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bindu-sim"
+version = "0.1.0"
+description = "Uncertainty, contamination and evaporation for PyLabRobot protocols."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Hemavardhan Juvvi" }]
+dependencies = ["numpy>=1.24", "pylabrobot>=0.2.2,<0.3"]
+
+[project.optional-dependencies]
+test = ["pytest", "ruff", "matplotlib"]
+
+[project.urls]
+Homepage = "https://github.com/hemu171/Bindu"
+
+[tool.setuptools]
+packages = ["bindu"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "UP031", "E741", "B905", "B008"]

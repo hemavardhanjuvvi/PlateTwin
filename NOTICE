@@ -1,0 +1,9 @@
+Required Notice: Copyright 2026 Hemavardhan Juvvi (https://github.com/hemu171)
+
+Bindu is licensed under the PolyForm Noncommercial License 1.0.0 (LICENSE).
+Commercial licences are available from the licensor; see COMMERCIAL.md.
+
+Bindu imports PyLabRobot (MIT License), which is installed separately and not included.
+
+Pipetting specifications are factual values published by Hamilton Company and in
+ISO 8655-2:2002, table 1. Bindu is not affiliated with or endorsed by either.
