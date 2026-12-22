@@ -88,7 +88,8 @@ class UncertainBackend(LiquidHandlerBackend):
         self.warnings: list[Warn] = []
         self.elapsed_s = 0.0
         self._tips: dict[object, _TipState] = {}
-        self._by_tip: dict[int, _TipState] = {}
+        # The tip itself is kept too. Otherwise a new tip could be given the address, and the history, of an old one.
+        self._by_tip: dict[int, tuple[Tip, _TipState]] = {}
         self._unmixed: set[Container] = set()
 
     # -- set-up ------------------------------------------------------------------------------
@@ -220,7 +221,7 @@ class UncertainBackend(LiquidHandlerBackend):
 
     def _pick(self, tip: Tip, channel) -> None:
         # A tip put back in its rack and picked up again keeps its history.
-        self._tips[channel] = self._by_tip.setdefault(id(tip), _TipState(self.n))
+        self._tips[channel] = self._by_tip.setdefault(id(tip), (tip, _TipState(self.n)))[1]
 
     async def pick_up_tips(self, ops, use_channels):
         for op, ch in zip(ops, use_channels):

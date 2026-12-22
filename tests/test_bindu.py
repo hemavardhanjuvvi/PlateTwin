@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 import asyncio
+import gc
 import math
 import random
 from dataclasses import replace
@@ -296,3 +297,24 @@ def test_reports_render():
 
     xml.dom.minidom.parseString(svg)
     assert svg.count("<title>") == 2 and "systematic" in text
+
+
+def test_a_refilled_rack_holds_clean_tips():
+    """New tips can be given the memory address of old ones. They must not inherit their liquid."""
+
+    async def p():
+        lh, be, tips, plate = bench(ErrorModel(humidity=1.0), n=20)
+        await lh.setup()
+        be.fill(plate["A1"][0], 300, dye=1.0)
+        for _ in range(30):
+            await move(lh, tips["A1"], plate["A1"], plate["B1"], 5)  # leaves a film of dye in the tip
+            tips.empty()
+            gc.collect()
+            tips.fill()
+        for i, spot in enumerate(tips["A1:H12"]):
+            be.fill(plate[i][0] if i > 1 else plate["H12"][0], 100)
+            await move(lh, [spot], plate["H12"], plate["G12"], 1)
+        return be, plate["G12"][0]
+
+    be, w = run(p())
+    assert not np.nan_to_num(be.samples(w, "dye")).any()
