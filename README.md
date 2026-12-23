@@ -1,12 +1,12 @@
 # PlateTwin
 
-[![Tests](https://github.com/hemu171/PlateTwin/actions/workflows/test.yml/badge.svg)](https://github.com/hemu171/PlateTwin/actions/workflows/test.yml) ![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-blue)
+[![Tests](https://github.com/hemavardhanjuvvi/PlateTwin/actions/workflows/test.yml/badge.svg)](https://github.com/hemavardhanjuvvi/PlateTwin/actions/workflows/test.yml) ![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-blue)
 
 **Find out what a pipetting protocol really puts in the wells, before you run it.**
 
 [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) drives liquid-handling robots from Python. It tracks how much liquid each well should hold, but not what is dissolved in it or how far off it is likely to be. Its volume tracker says so: "no longer tracks individual liquids".
 
-**Try it live: [hemu171.github.io/PlateTwin](https://hemu171.github.io/PlateTwin/).** Pipette a plate in your browser and see how far off the answer is.
+**Try it live: [hemavardhanjuvvi.github.io/PlateTwin](https://hemavardhanjuvvi.github.io/PlateTwin/).** Pipette a plate in your browser and see how far off the answer is.
 
 PlateTwin is a PyLabRobot backend. Give it to `LiquidHandler` in place of the robot and run your protocol unchanged. It pipettes thousands of slightly different plates at once and tells you, for every well:
 
@@ -36,7 +36,7 @@ The assay in this example has no noise. All of the scatter comes from pipetting.
 ## Use it
 
 ```sh
-pip install git+https://github.com/hemu171/PlateTwin
+pip install git+https://github.com/hemavardhanjuvvi/PlateTwin
 ```
 
 ```python

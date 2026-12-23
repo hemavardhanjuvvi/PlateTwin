@@ -17,7 +17,7 @@ dependencies = ["numpy>=1.24", "pylabrobot>=0.2.2,<0.3"]
 test = ["pytest", "ruff", "matplotlib"]
 
 [project.urls]
-Homepage = "https://github.com/hemu171/PlateTwin"
+Homepage = "https://github.com/hemavardhanjuvvi/PlateTwin"
 
 [tool.setuptools]
 packages = ["platetwin"]
