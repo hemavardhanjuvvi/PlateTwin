@@ -94,6 +94,8 @@ open("plate.svg", "w").write(plate_svg(backend, plate, "drug"))
 
 `backend.samples(well, "drug")` returns the raw simulated concentrations, so you can push them through your own analysis, as the example does for an IC50 fit.
 
+A well that runs dry in any simulated plate has no concentration there. `plate_svg` draws it as a dashed circle marked "dry".
+
 You can also type in figures you already have:
 
 ```python
