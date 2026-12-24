@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping, MutableMapping
 from dataclasses import dataclass
 
 import numpy as np
@@ -57,6 +57,35 @@ class Liquid:
         return np.divide(a, self.volume, out=np.full_like(self.volume, np.nan), where=self.volume > 0)
 
 
+class _ByContainer(MutableMapping):
+    """Liquids by container object.
+
+    PyLabRobot hashes a resource by its description, which includes its place on the deck. A plain dict
+    would lose the liquid of a trough as soon as somebody moved it.
+    """
+
+    def __init__(self) -> None:
+        self._items: dict[int, tuple[Container, Liquid]] = {}  # holding the container keeps its id from being reused
+
+    def __getitem__(self, c: Container) -> Liquid:
+        try:
+            return self._items[id(c)][1]
+        except KeyError:
+            raise KeyError(c) from None
+
+    def __setitem__(self, c: Container, lq: Liquid) -> None:
+        self._items[id(c)] = (c, lq)
+
+    def __delitem__(self, c: Container) -> None:
+        del self._items[id(c)]
+
+    def __iter__(self) -> Iterator[Container]:
+        return (c for c, _ in self._items.values())
+
+    def __len__(self) -> int:
+        return len(self._items)
+
+
 class _TipState:
     def __init__(self, n: int):
         self.liquid = Liquid(n)
@@ -84,13 +113,13 @@ class UncertainBackend(LiquidHandlerBackend):
         self._on = {s: self._mask("all") | self._mask(s) for s in SOURCES}
         # One persistent calibration error per channel and simulated robot; the 96-head has its own 96.
         self._calibration = {}
-        self.wells: dict[Container, Liquid] = {}
+        self.wells: MutableMapping[Container, Liquid] = _ByContainer()
         self.warnings: list[Warn] = []
         self.elapsed_s = 0.0
         self._tips: dict[object, _TipState] = {}
         # The tip itself is kept too. Otherwise a new tip could be given the address, and the history, of an old one.
         self._by_tip: dict[int, tuple[Tip, _TipState]] = {}
-        self._unmixed: set[Container] = set()
+        self._unmixed: set[int] = set()  # ids of containers, which self.wells keeps alive
 
     # -- set-up ------------------------------------------------------------------------------
 
@@ -151,10 +180,10 @@ class UncertainBackend(LiquidHandlerBackend):
         spec = self.model.spec_for(tip.maximal_volume)
         if not spec.in_range(volume):
             self._warn("below_range", container, f"{volume:g} µL is below the smallest specified volume ({spec.volumes[0]:g} µL) of the {spec.name}")  # fmt: skip
-        if container in self._unmixed and not mix:
+        if id(container) in self._unmixed and not mix:
             self._warn("unmixed", container, "aspirated after a dispense without mixing; the model assumes it is homogeneous")  # fmt: skip
         if mix:
-            self._unmixed.discard(container)
+            self._unmixed.discard(id(container))
         if mix or volume:
             self._rinse(state, well)
         want = self._displaced(volume, tip, channel)
@@ -190,9 +219,9 @@ class UncertainBackend(LiquidHandlerBackend):
         if cap and np.mean((well.volume > cap)[self._mask("all")]) > 0.01:
             self._warn("overflows", container, f"exceeds {cap:g} µL")
         if mix or was_empty:
-            self._unmixed.discard(container)
+            self._unmixed.discard(id(container))
         else:
-            self._unmixed.add(container)
+            self._unmixed.add(id(container))
 
     def _clock(self, ops) -> None:
         # Channels work in parallel, so a command takes as long as its slowest channel.

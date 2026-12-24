@@ -28,7 +28,8 @@ def plate_svg(backend: UncertainBackend, plate, solute: str | None = None, title
             r = backend.result(w, solute)
             if r.ideal:
                 res[w.name] = r
-    worst = max((r.rms_error for r in res.values()), default=0) or 1
+    # A well that dried out in any simulated plate has no concentration there, so its error is not a number.
+    worst = max((r.rms_error for r in res.values() if math.isfinite(r.rms_error)), default=0) or 1
     step = next(s for e in range(-4, 3) for m in (1, 2, 5) if (s := m * 10.0**e) * len(RAMP) >= worst)
     cols, rows = plate.num_items_x, plate.num_items_y
     width, height = pad + cols * size + 10, top + rows * size + 52
@@ -46,8 +47,13 @@ def plate_svg(backend: UncertainBackend, plate, solute: str | None = None, title
         if r is None:
             out.append(f'<circle cx="{cx}" cy="{cy}" r="14" fill="none" stroke="#dddddd"/>')
             continue
+        if not math.isfinite(r.rms_error):
+            tip = f"{w.name}: intended {r.ideal:.4g}, runs dry in some or all simulated plates"
+            out.append(f'<circle cx="{cx}" cy="{cy}" r="14" fill="#ffffff" stroke="#b3261e" stroke-dasharray="3 2"><title>{html.escape(tip)}</title></circle>')  # fmt: skip
+            out.append(f'<text x="{cx}" y="{cy + 3.5}" font-size="9.5" text-anchor="middle" pointer-events="none" fill="#b3261e">dry</text>')
+            continue
         level = min(len(RAMP) - 1, int(r.rms_error / step))
-        tip = f"{w.name}: intended {r.ideal:.4g}, mean {r.mean:.4g}, CV {100 * r.cv:.1f} %, mostly {r.dominant}"
+        tip = f"{w.name}: intended {r.ideal:.4g}, mean {r.mean:.4g}, CV {f'{100 * r.cv:.1f} %' if r.mean else 'undefined'}, mostly {r.dominant}"
         out.append(f'<circle cx="{cx}" cy="{cy}" r="14" fill="{RAMP[level]}"><title>{html.escape(tip)}</title></circle>')
         out.append(f'<text x="{cx}" y="{cy + 3.5}" font-size="9.5" text-anchor="middle" pointer-events="none" fill="{"#ffffff" if level > 2 else "#191919"}">{100 * r.rms_error:.{0 if r.rms_error >= 0.095 else 1}f}</text>')  # fmt: skip
     y = top + rows * size + 18
@@ -55,4 +61,4 @@ def plate_svg(backend: UncertainBackend, plate, solute: str | None = None, title
         out.append(f'<rect x="{pad + i * 36}" y="{y}" width="34" height="9" rx="2" fill="{c}"/>')
         out.append(f'<text x="{pad + i * 36}" y="{y + 22}" font-size="9.5" fill="#666666">{100 * step * i:.3g}</text>')
     out.append(f'<text x="{pad + len(RAMP) * 36}" y="{y + 22}" font-size="9.5" fill="#666666">{100 * step * len(RAMP):.3g} %</text>')
-    return "\n".join([*out, "</svg>"]).replace(str(math.nan), "0")
+    return "\n".join([*out, "</svg>"])

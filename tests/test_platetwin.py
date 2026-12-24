@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from pylabrobot.liquid_handling import LiquidHandler
 from pylabrobot.liquid_handling.standard import Mix
-from pylabrobot.resources import cor_96_wellplate_360uL_Fb, set_tip_tracking, set_volume_tracking
+from pylabrobot.resources import Coordinate, Trough, cor_96_wellplate_360uL_Fb, set_tip_tracking, set_volume_tracking
 from pylabrobot.resources.hamilton import STARLetDeck, hamilton_96_tiprack_300uL
 
 from platetwin import HAMILTON, ErrorModel, Spec, UncertainBackend, iso_8655, plate_svg, table
@@ -318,3 +318,47 @@ def test_a_refilled_rack_holds_clean_tips():
 
     be, w = run(p())
     assert not np.nan_to_num(be.samples(w, "dye")).any()
+
+
+def test_a_container_keeps_its_liquid_when_it_moves():
+    """PyLabRobot's hash of a resource includes its place on the deck."""
+
+    async def p():
+        lh, be, tips, plate = bench(n=10)
+        await lh.setup()
+        trough = Trough("buffer", 20, 70, 50, max_volume=50000)
+        be.fill(trough, 1000, dye=2.0)
+        be.fill(plate["A1"][0], 100)
+        lh.deck.assign_child_resource(trough, location=Coordinate(700, 100, 100))
+        await move(lh, tips["A1"], [trough], plate["A1"], 50)
+        await move(lh, tips["B1"], plate["A1"], [trough], 20)
+        lh.deck.unassign_child_resource(trough)
+        lh.deck.assign_child_resource(trough, location=Coordinate(650, 100, 100))
+        await move(lh, tips["C1"], [trough], plate["C1"], 50)  # still known to be unmixed
+        return be, trough
+
+    be, trough = run(p())
+    assert be.samples(trough, block="ideal") == pytest.approx(1000 - 50 + 20 - 50)
+    assert len(be.wells) == 3 and trough in be.wells
+    assert ("unmixed", "buffer") in {(w.code, w.where) for w in be.warnings}
+    assert not any(w.code == "runs_dry" for w in be.warnings)
+
+
+def test_plate_picture_survives_wells_that_dry_out():
+    async def p():
+        lh, be, tips, plate = bench(ErrorModel(humidity=0.2), n=20)
+        await lh.setup()
+        be.fill(plate["A1"][0], 10, nanobody=1.0)
+        be.fill(plate["B1"][0], 200, nanobody=1.0)
+        await be.wait(9 * 3600)
+        return be, plate
+
+    be, plate = run(p())
+    import xml.dom.minidom
+
+    for solute in ("nanobody", None):
+        svg = plate_svg(be, plate, solute)
+        xml.dom.minidom.parseString(svg)
+        assert svg.count("<title>") == 2 and "nan %" not in svg
+    svg = plate_svg(be, plate, "nanobody")
+    assert svg.count(">dry<") == 1 and "RMS error of nanobody" in svg
